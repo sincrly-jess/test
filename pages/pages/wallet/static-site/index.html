@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bullseye - Wallet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-image">
+  <img src="images/background.png" alt="">
+</div>
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-logo">
+    <img src="images/logo.png" alt="Bullseye">
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+
+    <button class="sidebar-link cat-toggle" onclick="toggleCategories()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Categories
+      <span id="cat-arrow" class="cat-arrow">›</span>
+    </button>
+    <div id="cat-sub" class="sidebar-sub">
+      <a href="#">Bullseye Games</a>
+      <a href="#">Casino</a>
+      <a href="#">Markets</a>
+    </div>
+
+    <a href="#" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 9 7 12 7s5-3 7.5-3a2.5 2.5 0 010 5H18"/><path d="M12 7v14"/><path d="M8 21h8"/></svg>
+      Leaderboard
+    </a>
+
+    <a href="#" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Chat
+    </a>
+  </nav>
+</div>
+
+<!-- Main Area -->
+<div id="main-area" class="main-area full">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <button onclick="toggleSidebar()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--muted-fg); cursor: pointer;"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    </div>
+    <div class="header-logo">
+      <img src="images/logo.png" alt="Bullseye">
+    </div>
+    <div class="header-right">
+      <button id="profile-btn" class="profile-btn" onclick="toggleProfile()">
+        <span>testu</span>
+        <img src="images/profile-pic.png" alt="Profile">
+      </button>
+      <div id="profile-dropdown" class="profile-dropdown">
+        <a href="#">View Profile</a>
+        <a href="#">Friends</a>
+        <a href="#">Rewards</a>
+        <a href="#">Chat</a>
+        <a href="#">Stats</a>
+        <a href="#">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M21 12V7H5a2 2 0 010-4h14v4"/><path d="M3 5v14a2 2 0 002 2h16v-5"/><path d="M18 12a2 2 0 000 4h4v-4z"/></svg>
+      <h1>Wallet</h1>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- Balance Card -->
+    <div class="balance-card">
+      <div class="balance-label">Your Balance</div>
+      <div class="balance-amount" id="balance-coins">12,450</div>
+      <div class="balance-usd" id="balance-usd">≈ $124.50 USD</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-header">
+      <button id="tab-buy" class="tab-btn active-buy" onclick="switchTab('buy')">↙ Buy Coins</button>
+      <button id="tab-withdraw" class="tab-btn" onclick="switchTab('withdraw')">↗ Withdraw</button>
+    </div>
+
+    <!-- Buy Tab -->
+    <div id="content-buy" class="tab-content active">
+      <div id="buy-paypal" class="paypal-section"></div>
+      <div class="packages-grid">
+        <div class="coin-pkg" onclick="buyCoin(500, 4.99)">
+          <div class="coin-icon">🪙</div>
+          <div class="coin-count">500</div>
+          <div class="coin-label">coins</div>
+          <button class="buy-btn" onclick="event.stopPropagation(); buyCoin(500, 4.99)">$4.99</button>
+        </div>
+        <div class="coin-pkg" onclick="buyCoin(1000, 9.99)">
+          <span class="bonus-badge">⚡ +5%</span>
+          <div class="coin-icon">🪙</div>
+          <div class="coin-count">1,000</div>
+          <div class="coin-label">coins</div>
+          <button class="buy-btn" onclick="event.stopPropagation(); buyCoin(1000, 9.99)">$9.99</button>
+        </div>
+        <div class="coin-pkg" onclick="buyCoin(5000, 44.99)">
+          <span class="bonus-badge">⚡ +10%</span>
+          <div class="coin-icon">🪙</div>
+          <div class="coin-count">5,000</div>
+          <div class="coin-label">coins</div>
+          <button class="buy-btn" onclick="event.stopPropagation(); buyCoin(5000, 44.99)">$44.99</button>
+        </div>
+        <div class="coin-pkg" onclick="buyCoin(10000, 79.99)">
+          <span class="bonus-badge">⚡ +20%</span>
+          <div class="coin-icon">🪙</div>
+          <div class="coin-count">10,000</div>
+          <div class="coin-label">coins</div>
+          <button class="buy-btn" onclick="event.stopPropagation(); buyCoin(10000, 79.99)">$79.99</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Withdraw Tab -->
+    <div id="content-withdraw" class="tab-content">
+      <div class="withdraw-card">
+        <div class="withdraw-header">
+          <div class="withdraw-icon">↓</div>
+          <div>
+            <h3 class="font-display">Withdraw Coins</h3>
+            <p>Convert coins to real money</p>
+          </div>
+        </div>
+
+        <div id="withdraw-paypal" class="paypal-section"></div>
+
+        <label class="form-label">Amount (coins)</label>
+        <input type="number" id="withdraw-amount" placeholder="Enter coin amount" oninput="updateWithdrawSummary()">
+
+        <div class="presets">
+          <button class="preset-btn" onclick="setWithdrawAmount(500)">500</button>
+          <button class="preset-btn" onclick="setWithdrawAmount(1000)">1,000</button>
+          <button class="preset-btn" onclick="setWithdrawAmount(5000)">5,000</button>
+          <button class="preset-btn" onclick="setWithdrawAmount(10000)">10,000</button>
+          <button class="preset-btn max" onclick="setWithdrawAmount(balance)">MAX</button>
+        </div>
+
+        <div id="withdraw-summary" class="summary" style="display:none;"></div>
+        <div id="withdraw-error" class="error-msg" style="display:none;"></div>
+        <button id="withdraw-btn" class="action-btn withdraw" disabled onclick="doWithdraw()">Withdraw $0.00</button>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="tx-card">
+      <h3 class="font-display">Recent Transactions</h3>
+      <div id="tx-list" class="tx-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
